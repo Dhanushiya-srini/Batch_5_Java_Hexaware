@@ -1,0 +1,31 @@
+1 Stack
+
+Class Stack
+
+  Function Stack()
+
+   this.items = empty list    
+
+  Function push(item)
+
+    Append item to this.items
+ 
+ 
+Function is_empty()
+
+    return length(this.items)=0 
+
+Function pop()
+
+   If this.is_empty() then return "Stack Empty"
+
+   Return remove last from this.items
+ 
+Function peek()
+
+   If this.is_empty() then return "Stack Empty"
+
+   return this.items[length[this.items]-1]
+
+Function size()
+        Return Length(this.items)
