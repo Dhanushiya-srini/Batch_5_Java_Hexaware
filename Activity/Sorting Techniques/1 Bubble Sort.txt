@@ -1,0 +1,69 @@
+1 Bubble Sort
+
+Function Bubble_Sort(a)
+    n ← Length(a)
+    For pass ← 1 TO n - 1
+        swapped ← False
+        For i ← 0 TO n - 1 - pass
+            If a[i] > a[i + 1] Then
+                Swap a[i], a[i + 1]
+                swapped ← True
+        Print "pass", pass, a
+        If Not swapped Then Break    
+    Return a
+bubble_sort([42, 17, 35, 8, 26])
+
+Dry Run:
+
+n = 5
+a = [42,17,35,8,26]
+
+Pass 1:
+
+42 > 17 → Swap
+a = [17,42,35,8,26]
+
+42 > 35 → Swap
+a = [17,35,42,8,26]
+
+42 > 8 → Swap
+a = [17,35,8,42,26]
+
+42 > 26 → Swap
+a = [17,35,8,26,42]
+
+Print [17,35,8,26,42]
+
+
+Pass 2:
+
+17 > 35 → No Swap
+35 > 8 → Swap
+a = [17,8,35,26,42]
+
+35 > 26 → Swap
+a = [17,8,26,35,42]
+
+Print [17,8,26,35,42]
+
+
+Pass 3:
+
+17 > 8 → Swap
+a = [8,17,26,35,42]
+
+17 > 26 → No Swap
+
+Print [8,17,26,35,42]
+
+
+Pass 4:
+
+8 > 17 → No Swap
+
+swapped = False
+Break
+
+It returns:
+
+[8,17,26,35,42]
