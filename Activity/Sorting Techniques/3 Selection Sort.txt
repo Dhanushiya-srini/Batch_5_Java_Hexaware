@@ -1,0 +1,68 @@
+3 Selection Sort
+
+Function selection_sort(a)
+    n ← Length(a)
+    For i ← 0 to n - 2
+        min_index ← i
+        For j ← i + 1 to n - 1
+            If a[j] < a[min_index] Then
+                min_index ← j
+        Swap a[i], a[min_index]
+        Print "pass", i + 1, a
+    Return a
+selection_sort([42, 17, 35, 8, 26])
+
+
+Dry run:
+
+n = 5
+a = [42,17,35,8,26]
+
+i = 0:
+
+min_index = 0
+
+17 < 42 → min_index = 1
+35 < 17 → No change
+8 < 17 → min_index = 3
+26 < 8 → No change
+
+Swap a[0], a[3]
+
+a = [8,17,35,42,26]
+
+
+i = 1:
+
+min_index = 1
+
+35 < 17 → No change
+42 < 17 → No change
+26 < 17 → No change
+
+Swap a[1], a[1]
+
+a = [8,17,35,42,26]
+
+
+i = 2:
+
+min_index = 2
+
+42 < 35 → No change
+26 < 35 → min_index = 4
+
+Swap a[2], a[4]
+
+a = [8,17,26,42,35]
+
+
+i = 3:
+
+min_index = 3
+
+35 < 42 → min_index = 4
+
+Swap a[3], a[4]
+
+a = [8,17,26,35,42]
