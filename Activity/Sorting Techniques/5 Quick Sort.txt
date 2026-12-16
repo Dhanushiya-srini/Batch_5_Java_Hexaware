@@ -1,0 +1,100 @@
+5 Quick Sort
+
+
+Function quick_sort(a, low, high)
+    If low < high THEN
+        p ← partition(a, low, high)
+        quick_sort(a, low, p - 1)       
+        quick_sort(a, p + 1, high)     
+Function partition(a, low, high)
+    pivot ← a[high]                    
+    i ← low - 1                          
+    For j ← low TO high - 1
+        IF a[j] <= pivot THEN
+            i ← i + 1
+            Swap a[i], a[j]
+    Swap a[i + 1], a[high]               
+    Return i + 1
+a ← [42, 17, 35, 8, 26]
+quick_sort(a, 0, 4)
+Print a
+
+Dry Run:
+
+a = [42,17,35,8,26]
+
+low = 0, high = 4
+
+pivot = 26
+i = -1
+
+j = 0:
+
+42 <= 26 → False
+
+j = 1:
+
+17 <= 26 → True
+i = 0
+Swap a[0], a[1]
+
+a = [17,42,35,8,26]
+
+j = 2:
+
+35 <= 26 → False
+
+j = 3:
+
+8 <= 26 → True
+i = 1
+Swap a[1], a[3]
+
+a = [17,8,35,42,26]
+
+Swap a[i+1], a[high]
+Swap a[2], a[4]
+
+a = [17,8,26,42,35]
+
+p = 2
+
+
+Left Partition:
+
+quick_sort(a, 0, 1)
+
+pivot = 8
+i = -1
+
+j = 0:
+
+17 <= 8 → False
+
+Swap a[0], a[1]
+
+a = [8,17,26,42,35]
+
+p = 0
+
+
+Right Partition:
+
+quick_sort(a, 3, 4)
+
+pivot = 35
+i = 2
+
+j = 3:
+
+42 <= 35 → False
+
+Swap a[3], a[4]
+
+a = [8,17,26,35,42]
+
+p = 3
+
+It returns:
+
+[8,17,26,35,42]

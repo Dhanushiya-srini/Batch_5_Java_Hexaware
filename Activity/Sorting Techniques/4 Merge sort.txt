@@ -1,0 +1,101 @@
+4 Merge sort
+
+Function merge_sort(a)
+    IF Length(a) <= 1 then return a     
+    mid ← Floor(Length(a) / 2)
+    left ← merge_sort(a[0 .. mid - 1])
+    right ← merge_sort(a[mid .. end])
+    Return merge(left, right)
+Function merge(left, right)
+    result ← empty list, i ← 0, j ← 0
+    While i < Length(left) and j < Length(right)
+        If left[i] <= right[j] Then      
+            Append left[i] TO result, i ← i + 1
+        else
+            Append right[j] TO result, j ← j + 1
+    Append left[i ..] TO result          
+    Append right[j ..] TO result
+    Return result
+Print merge_sort([42, 17, 35, 8, 26])
+
+
+Dry Run:
+
+a = [42,17,35,8,26]
+
+Divide:
+
+mid = 2
+
+left = [42,17]
+right = [35,8,26]
+
+
+Divide left:
+
+[42,17]
+
+mid = 1
+
+left = [42]
+right = [17]
+
+Merge:
+
+42 > 17
+result = [17,42]
+
+
+Divide right:
+
+[35,8,26]
+
+mid = 1
+
+left = [35]
+right = [8,26]
+
+Divide [8,26]:
+
+left = [8]
+right = [26]
+
+Merge:
+
+8 < 26
+result = [8,26]
+
+
+Merge [35] and [8,26]:
+
+35 > 8
+result = [8]
+
+35 > 26
+result = [8,26,35]
+
+
+Final Merge:
+
+left = [17,42]
+right = [8,26,35]
+
+17 > 8
+result = [8]
+
+17 < 26
+result = [8,17]
+
+42 > 26
+result = [8,17,26]
+
+42 > 35
+result = [8,17,26,35]
+
+Append remaining 42
+
+result = [8,17,26,35,42]
+
+It returns:
+
+[8,17,26,35,42]
